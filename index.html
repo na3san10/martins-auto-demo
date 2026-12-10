@@ -555,7 +555,7 @@ function cable(T,k,u,ns,mainTop,spd,dt){
 }
 let sS=scrollY,vel=0,tm=0,lastT=0,fc=0,mot=0,uP=0,stillT=0,XP=0,xpRise=true;
 function frame(){
- const nw=performance.now(),dt=Math.min(.1,(nw-(lastT||nw))/1000||.016);lastT=nw;tm+=dt;fc++;
+ const nw=performance.now(),dt=Math.min(.1,(nw-(lastT||nw))/1000||.016);lastT=nw;tm+=dt;fc++;const k60=Math.min(dt*60,2.5),DM=Math.pow(.8,k60); /* frame-rate independence: k60 is 1 at 60Hz, .5 at 120Hz */
  if(!reduce){if(nw-wheelT>160&&Math.abs(scrollY-cur)>1.5){tgt=cur=scrollY}else if(Math.abs(tgt-cur)>.2){cur+=(tgt-cur)*(1-Math.exp(-dt*9));scrollTo({top:cur,behavior:'instant'})}}
 
  const ns=scrollY,mainTop=MT;
@@ -596,16 +596,16 @@ function frame(){
   const hero=(i===0&&i2===1&&e<.5)||(i===0&&i2===0);
   tx+=Math.cos(p.ph*2+tm*.4)*swirl*70*p.k+Math.sin(tm*.7+p.ph)*(hero?(1-e*2)*12*mot+1:1);
   ty+=Math.sin(p.ph*3+tm*.35)*swirl*70*p.k+Math.cos(tm*.6+p.ph)*(hero?(1-e*2)*9*mot+1:1);
-  tx+=(out[0]-hx)*bu;ty+=(out[1]-hy)*bu;ty+=clamp(vel,-60,60)*p.k*1.1;const ease=reduce?1:.055+p.k*.035;
+  tx+=(out[0]-hx)*bu;ty+=(out[1]-hy)*bu;ty+=clamp(vel,-60,60)*p.k*1.1;const ease=reduce?1:(.055+p.k*.035)*k60;
   p.vx+=(tx-p.x)*ease;p.vy+=(ty-p.y)*ease;
   let dx=p.x-mouse.x,dy=p.y-mouse.y,dd=dx*dx+dy*dy;
-  if(dd<9000){const g=(1-dd/9000)*3,r=Math.sqrt(dd)+1;p.vx+=dx/r*g;p.vy+=dy/r*g}
-  for(let k=0;k<rep.length;k++){dx=p.x-rep[k].cx;dy=p.y-rep[k].cy;dd=dx*dx+dy*dy;if(dd<26000){const g=(1-dd/26000)*5.5,r=Math.sqrt(dd)+1;p.vx+=dx/r*g;p.vy+=dy/r*g}}
-  p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy}
+  if(dd<9000){const g=(1-dd/9000)*3*k60,r=Math.sqrt(dd)+1;p.vx+=dx/r*g;p.vy+=dy/r*g}
+  for(let k=0;k<rep.length;k++){dx=p.x-rep[k].cx;dy=p.y-rep[k].cy;dd=dx*dx+dy*dy;if(dd<26000){const g=(1-dd/26000)*5.5*k60,r=Math.sqrt(dd)+1;p.vx+=dx/r*g;p.vy+=dy/r*g}}
+  p.vx*=DM;p.vy*=DM;p.x+=p.vx*k60;p.y+=p.vy*k60}
  ctx.globalAlpha=pa;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();for(let j=0;j<N;j++){const p=P[j];ctx.moveTo(p.x+12+p.r,p.y+18);ctx.arc(p.x+12,p.y+18,p.r*1.1,0,6.283)}ctx.fill();
  for(let c=0;c<3;c++){ctx.fillStyle=COL[c];ctx.globalAlpha=.96*pa;ctx.beginPath();for(let j=0;j<N;j++){const p=P[j];if(p.c!==c)continue;const r=p.r*(1+sv*.35);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,6.283)}ctx.fill()}
  if(wide&&xpRise&&XP>0&&XP<1){const t=XP,rad=Math.min(W,H)*.32*(.7+Math.pow(t,.5)*3.2);ctx.save();ctx.globalAlpha=Math.max(0,.55*(1-t)*(1-t));ctx.strokeStyle='#e8601a';ctx.lineWidth=2+6*(1-t);ctx.beginPath();ctx.arc(hx,hy,rad,0,6.283);ctx.stroke();ctx.restore()}
- for(let s=SP.length-1;s>=0;s--){const a=SP[s];a.x+=a.vx;a.y+=a.vy;a.vy+=.12;a.vx*=.98;a.l-=.022;if(a.l<=0){SP.splice(s,1);continue}ctx.globalAlpha=a.l;ctx.fillStyle=a.c;ctx.beginPath();ctx.arc(a.x,a.y,a.r*a.l+.4,0,6.283);ctx.fill()}
+ for(let s=SP.length-1;s>=0;s--){const a=SP[s];a.x+=a.vx*k60;a.y+=a.vy*k60;a.vy+=.12*k60;a.vx*=Math.pow(.98,k60);a.l-=.022*k60;if(a.l<=0){SP.splice(s,1);continue}ctx.globalAlpha=a.l;ctx.fillStyle=a.c;ctx.beginPath();ctx.arc(a.x,a.y,a.r*a.l+.4,0,6.283);ctx.fill()}
  ctx.globalAlpha=1;
  requestAnimationFrame(frame)}
 init();
