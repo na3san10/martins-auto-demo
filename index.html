@@ -554,7 +554,10 @@ function cable(T,k,u,ns,mainTop,spd,dt){
    SP.push({x:pt.x,y:pt.y+mainTop-ns,vx:(Math.random()-.5)*5,vy:(Math.random()-.8)*4-1,l:1,r:.9+Math.random()*1.8,c:Math.random()<.35?'#e8601a':(Math.random()<.5?'#b8bcc2':'#6f757d')})}}
 }
 let sS=scrollY,vel=0,tm=0,lastT=0,fc=0,mot=0,uP=0,stillT=0,XP=0,xpRise=true;
+/* idle throttle: once the page has been still for a moment, draw at ~30fps (slow ambient motion looks the same, GPU/battery use halves); any interaction restores full rate */
+let lastAct=0;['scroll','wheel','pointerdown','pointermove','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{lastAct=performance.now()},{passive:true}));
 function frame(){
+ if(!reduce&&lastT&&stillT>.6&&!SP.length&&pressCard<0&&(XP<=0||XP>=1)){const t0=performance.now();if(t0-lastAct>1500&&t0-lastT<30){requestAnimationFrame(frame);return}}
  const nw=performance.now(),dt=Math.min(.1,(nw-(lastT||nw))/1000||.016);lastT=nw;tm+=dt;fc++;const k60=Math.min(dt*60,2.5),DM=Math.pow(.8,k60); /* frame-rate independence: k60 is 1 at 60Hz, .5 at 120Hz */
  if(!reduce){if(nw-wheelT>160&&Math.abs(scrollY-cur)>1.5){tgt=cur=scrollY}else if(Math.abs(tgt-cur)>.2){cur+=(tgt-cur)*(1-Math.exp(-dt*9));scrollTo({top:cur,behavior:'instant'})}}
 
