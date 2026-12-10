@@ -476,7 +476,7 @@ function shapes(){
  return [hexLogo,wheel,nut,gear,clock,pin,mark];
 }
 let SHP;
-function size(){DPR=Math.min(devicePixelRatio||1,2.5);W=innerWidth;H=VH();cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
+function size(){DPR=Math.min(devicePixelRatio||1,coarse?2:2.5);W=innerWidth;H=VH();cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
 
 /* cables: document coordinates, each runs card → tool hub → next card */
 function path(a){return a.join(' ')}
@@ -615,7 +615,7 @@ const cvs=document.getElementById('tools');
 function onR(f){let w=window.innerWidth;addEventListener('resize',()=>{if(window.innerWidth!==w||!matchMedia('(pointer: coarse)').matches){w=window.innerWidth;f()}})}
 let R=null;try{R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true})}catch(e){R=null}
 if(R){
- R.setPixelRatio(Math.min(devicePixelRatio||1,2.5));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+ R.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer: coarse)').matches?2:2.5));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
  const scene=new THREE.Scene();
  scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
  const cam=new THREE.OrthographicCamera(0,1,1,0,-3000,3000);cam.position.z=1000;
@@ -802,7 +802,7 @@ const lCam=new THREE.PerspectiveCamera(30,1,10,8000);
 function lSize(){const Hh=VH(),d=1600;lCam.fov=2*Math.atan(Hh/2/d)*180/PI;lCam.aspect=innerWidth/Hh;lCam.position.set(innerWidth/2,Hh/2,d);lCam.lookAt(innerWidth/2,Hh/2,0);lCam.updateProjectionMatrix()}
 lSize();onR(lSize);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-const lSun=new THREE.DirectionalLight(0xffffff,2.4);lSun.castShadow=true;lSun.shadow.mapSize.set(2048,2048);lSun.shadow.radius=8;lSun.shadow.bias=-.0005;
+const lSun=new THREE.DirectionalLight(0xffffff,2.4);lSun.castShadow=true;lSun.shadow.mapSize.set(...(matchMedia('(pointer: coarse)').matches?[1024,1024]:[2048,2048]));lSun.shadow.radius=8;lSun.shadow.bias=-.0005;
 lScene.add(lSun,lSun.target,new THREE.AmbientLight(0xffffff,.5));
 const lRoot=new THREE.Group();lScene.add(lRoot);
 const mHex2=PM({color:0xe8601a,metalness:.05,roughness:.72,envMapIntensity:.5,transparent:true}),mInk2=PM({color:0x16181b,metalness:.1,roughness:.64,envMapIntensity:.4,transparent:true});
@@ -939,7 +939,7 @@ const bItems=[];let bScene=null;const bCam=new THREE.PerspectiveCamera(30,1,10,9
 const BSPEC=[['wheel',-.78,.6,-2300,1.05,0],['gear',.8,1.6,-2000,.9,0],['socket',-.8,2.6,-2200,.85,-PI/2],['bolt',.78,3.6,-2300,.9,0],['piston',-.78,4.6,-2100,.85,-PI/2],['disc',.8,5.6,-2400,1,0],['plug',-.8,6.6,-2000,.9,0],['battery',.78,7.6,-2200,.85,0],['key',-.78,8.6,-2200,.9,0],['wrench',.8,9.6,-2100,.95,0]];
 function bSize(){if(!RB)return;const Hh=VH(),dd=1600;RB.setSize(innerWidth,Hh,false);bCam.fov=2*Math.atan(Hh/2/dd)*180/PI;bCam.aspect=innerWidth/Hh;bCam.position.set(innerWidth/2,Hh/2,dd);bCam.lookAt(innerWidth/2,Hh/2,0);bCam.updateProjectionMatrix()}
 if(RB){
- RB.setPixelRatio(Math.min(devicePixelRatio||1,1.5));RB.outputColorSpace=THREE.SRGBColorSpace;RB.toneMapping=THREE.ACESFilmicToneMapping;RB.toneMappingExposure=1.05;
+ RB.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer: coarse)').matches?1.25:1.5));RB.outputColorSpace=THREE.SRGBColorSpace;RB.toneMapping=THREE.ACESFilmicToneMapping;RB.toneMappingExposure=1.05;
  bScene=new THREE.Scene();bScene.environment=new THREE.PMREMGenerator(RB).fromScene(new RoomEnvironment(),.04).texture;bScene.fog=new THREE.Fog(0x16181b,2400,6200);
  const bw=new THREE.DirectionalLight(0xff8a3c,1.4),bc=new THREE.DirectionalLight(0x4ab4d8,1.6),bk=new THREE.DirectionalLight(0xffffff,.8);bw.position.set(-1000,-300,900);bc.position.set(1200,600,300);bk.position.set(-300,800,1200);bScene.add(new THREE.AmbientLight(0xffffff,.25),bw,bc,bk);
  bSize();onR(bSize);
