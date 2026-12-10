@@ -182,6 +182,9 @@ input,select{min-height:48px}
 .safe b{color:#fff}.safe .btn{display:flex;width:max-content;margin-top:12px}
 .prevLbl{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:4px 0 8px}
 html{overflow-anchor:none} /* the chip-tap handler keeps content steady itself; the browser's own anchoring would double-correct */
+/* inside the tilted 3D cards, controls never move on hover/press: a transform there makes Chrome lose the release, so the click is dropped */
+.t .btn:hover,.t .btn:active,.t .chip:hover,.t .chip:active,.t .item:hover,.t .big:hover{transform:none}
+.t .btn:active,.t .chip:active{filter:brightness(.82)}
 </style>
 </head>
 <body>
@@ -436,8 +439,13 @@ function syncChips(){document.querySelectorAll('[data-s],[data-r]').forEach(b=>b
 function toggle(k,el){const y0=el?el.getBoundingClientRect().top:0;picked.has(k)?picked.delete(k):picked.add(k);renderTip();syncChips();saveDraft();if(window.renderMsg){renderMsg();renderSafe()}
  /* keep the tapped chip under the finger: tips above it grow or shrink, so cancel the shift */
  if(el){const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5){scrollBy({top:d,behavior:'instant'});try{tgt=cur=scrollY}catch{}}}}
-document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.s,b)));
-Object.keys(SYM).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='pill chip';b.dataset.r=k;b.textContent=SYM[k].n;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>toggle(k,b));$('reqChips').appendChild(b)});
+/* taps are caught on release by position too, so a chip responds even if the browser drops the click */
+function bindTap(b,fn){let down=0,skip=0;
+ b.addEventListener('pointerdown',e=>{if(e.button===0)down=1});b.addEventListener('pointercancel',()=>{down=0});
+ addEventListener('pointerup',e=>{if(!down)return;down=0;const r=b.getBoundingClientRect();if(e.clientX>=r.left-4&&e.clientX<=r.right+4&&e.clientY>=r.top-4&&e.clientY<=r.bottom+4){skip=1;setTimeout(()=>{skip=0},500);fn()}});
+ b.addEventListener('click',()=>{if(skip){skip=0;return}fn()})}
+document.querySelectorAll('[data-s]').forEach(b=>bindTap(b,()=>toggle(b.dataset.s,b)));
+Object.keys(SYM).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='pill chip';b.dataset.r=k;b.textContent=SYM[k].n;b.setAttribute('aria-pressed','false');bindTap(b,()=>toggle(k,b));$('reqChips').appendChild(b)});
 const fields=['n','ph','v','d','drv','day'];
 function saveDraft(){const o={s:[...picked]};fields.forEach(f=>o[f]=$(f).value);store.set('mac_draft',JSON.stringify(o))}
 (function(){renderTip();const r=store.get('mac_draft');if(!r)return;try{const o=JSON.parse(r);fields.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});(o.s||[]).forEach(k=>SYM[k]&&picked.add(k));renderTip();syncChips()}catch{}})();
@@ -489,7 +497,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll('.rise').forEach(el=>{[...el.children].forEach((c,k)=>c.style.setProperty('--d',k));io.observe(el)});
 const prog=$('prog'),bar=$('mbar'),navLinks=[...document.querySelectorAll('nav a.nl')];let curSec='';
 let overCtl=false;const CTL='button,a,input,select,textarea,label,summary,.chip';addEventListener('pointermove',e=>{overCtl=!!(e.target.closest&&e.target.closest(CTL))},{passive:true});
-document.querySelectorAll('.t').forEach(t=>t.addEventListener('pointermove',e=>{if(overCtl)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.querySelectorAll('.t').forEach(t=>{let ev=null,q=0;t.addEventListener('pointermove',e=>{if(overCtl)return;ev=e;if(q)return;q=1;requestAnimationFrame(()=>{q=0;if(!ev)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(ev.clientX-r.left).toFixed(0)+'px');t.style.setProperty('--my',(ev.clientY-r.top).toFixed(0)+'px');ev=null})})});
 document.querySelectorAll('.btn.pri,.call').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)}px ${(((e.clientY-r.top)/r.height-.5)*8).toFixed(1)}px`});b.addEventListener('pointerleave',()=>{b.style.translate=''})});
 
 /* ---------- stage: matte grey/black particles, cables, 3D tools ---------- */
@@ -517,7 +525,7 @@ function shapes(){
  return [hexLogo,wheel,nut,gear,clock,pin,mark];
 }
 let SHP;
-function size(){DPR=Math.min(devicePixelRatio||1,coarse?2:2.5);W=innerWidth;H=VH();cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
+function size(){DPR=Math.min(devicePixelRatio||1,coarse?2:2.5,QCAP);W=innerWidth;H=VH();cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
 
 /* cables: document coordinates, each runs card → tool hub → next card */
 function path(a){return a.join(' ')}
@@ -588,11 +596,15 @@ function cable(T,k,u,ns,mainTop,spd,dt){
    SP.push({x:pt.x,y:pt.y+mainTop-ns,vx:(Math.random()-.5)*5,vy:(Math.random()-.8)*4-1,l:1,r:.9+Math.random()*1.8,c:Math.random()<.35?'#e8601a':(Math.random()<.5?'#b8bcc2':'#6f757d')})}}
 }
 let sS=scrollY,vel=0,tm=0,lastT=0,fc=0,mot=0,uP=0,stillT=0,XP=0,xpRise=true;
+/* auto quality: if frames run slow while someone is using the page, lower pixel density, then drop particle shadows */
+let QL=0,QCAP=9,slowE=0,slowT=0;
+function adapt(dt,nw){if(reduce||nw<4000||nw-lastAct>1500||document.hidden)return;slowE+=(dt-slowE)*.08;slowT=slowE>.024?slowT+dt:0;
+ if(slowT>1.2&&QL<2){QL++;slowT=0;slowE=.016;QCAP=QL>=2?1:(devicePixelRatio>1.6?1.5:1);size();if(window.setQuality)window.setQuality(QCAP)}}
 /* idle throttle: once the page has been still for a moment, draw at ~30fps (slow ambient motion looks the same, GPU/battery use halves); any interaction restores full rate */
 let lastAct=0;['scroll','wheel','pointerdown','pointermove','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{lastAct=performance.now()},{passive:true}));
 function frame(){
  if(!reduce&&lastT&&stillT>.6&&!SP.length&&pressCard<0&&(XP<=0||XP>=1)){const t0=performance.now();if(t0-lastAct>1500&&t0-lastT<30){requestAnimationFrame(frame);return}}
- const nw=performance.now(),dt=Math.min(.1,(nw-(lastT||nw))/1000||.016);lastT=nw;tm+=dt;fc++;const k60=Math.min(dt*60,2.5),DM=Math.pow(.8,k60); /* frame-rate independence: k60 is 1 at 60Hz, .5 at 120Hz */
+ const nw=performance.now(),dt=Math.min(.1,(nw-(lastT||nw))/1000||.016);lastT=nw;tm+=dt;fc++;adapt(dt,nw);const k60=Math.min(dt*60,2.5),DM=Math.pow(.8,k60); /* frame-rate independence: k60 is 1 at 60Hz, .5 at 120Hz */
  if(!reduce){if(nw-wheelT>160&&Math.abs(scrollY-cur)>1.5){tgt=cur=scrollY}else if(Math.abs(tgt-cur)>.2){cur+=(tgt-cur)*(1-Math.exp(-dt*9));scrollTo({top:cur,behavior:'instant'})}}
 
  const ns=scrollY,mainTop=MT;
@@ -639,7 +651,7 @@ function frame(){
   if(dd<9000){const g=(1-dd/9000)*3*k60,r=Math.sqrt(dd)+1;p.vx+=dx/r*g;p.vy+=dy/r*g}
   for(let k=0;k<rep.length;k++){dx=p.x-rep[k].cx;dy=p.y-rep[k].cy;dd=dx*dx+dy*dy;if(dd<26000){const g=(1-dd/26000)*5.5*k60,r=Math.sqrt(dd)+1;p.vx+=dx/r*g;p.vy+=dy/r*g}}
   p.vx*=DM;p.vy*=DM;p.x+=p.vx*k60;p.y+=p.vy*k60}
- ctx.globalAlpha=pa;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();for(let j=0;j<N;j++){const p=P[j];ctx.moveTo(p.x+12+p.r,p.y+18);ctx.arc(p.x+12,p.y+18,p.r*1.1,0,6.283)}ctx.fill();
+ ctx.globalAlpha=pa;if(QL<2){ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();for(let j=0;j<N;j++){const p=P[j],z=p.r*2.2;ctx.rect(p.x+12-z/2,p.y+18-z/2,z,z)}ctx.fill()}
  for(let c=0;c<3;c++){ctx.fillStyle=COL[c];ctx.globalAlpha=.96*pa;ctx.beginPath();for(let j=0;j<N;j++){const p=P[j];if(p.c!==c)continue;const r=p.r*(1+sv*.35);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,6.283)}ctx.fill()}
  if(xpRise&&XP>0&&XP<1){const t=XP,rad=lr*(.7+Math.pow(t,.5)*3.2);ctx.save();ctx.globalAlpha=Math.max(0,.55*(1-t)*(1-t));ctx.strokeStyle='#e8601a';ctx.lineWidth=2+6*(1-t);ctx.beginPath();ctx.arc(hx,hy,rad,0,6.283);ctx.stroke();ctx.restore()}
  for(let s=SP.length-1;s>=0;s--){const a=SP[s];a.x+=a.vx*k60;a.y+=a.vy*k60;a.vy+=.12*k60;a.vx*=Math.pow(.98,k60);a.l-=.022*k60;if(a.l<=0){SP.splice(s,1);continue}ctx.globalAlpha=a.l;ctx.fillStyle=a.c;ctx.beginPath();ctx.arc(a.x,a.y,a.r*a.l+.4,0,6.283);ctx.fill()}
@@ -1005,6 +1017,7 @@ function renderBack(){
 }
 function size(){R.setSize(innerWidth,VH(),false);cam.right=innerWidth;cam.top=VH();cam.updateProjectionMatrix()}
  onR(size);size();
+ window.setQuality=cap=>{R.setPixelRatio(Math.min(devicePixelRatio||1,cap));size();if(RB){RB.setPixelRatio(Math.min(devicePixelRatio||1,cap,1.25));bSize()}};
  window.toolsRender=(data,tm,reduce)=>{
   items.forEach((it,k)=>{const d=data[k];if(!d){it.holder.visible=false;return}
    it.holder.visible=d.on;if(!d.on)return;
