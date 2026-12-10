@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:title" content="Martin's Automotive Centre | Honest Auto Repair in Hamilton"><meta property="og:description" content="487 five-star reviews. Straight answers and quotes you can count on. Call (905) 923-9064.">
-<title>Martin's Automotive Centre | Honest Auto Repair in Hamilton, Ontario</title>
+<title>Martin's Automotive Centre | Auto Repair in Hamilton, ON</title>
 <meta name="description" content="Martin's Automotive Centre, 541 Kenilworth Ave N, Hamilton, ON. Honest, upfront auto repair. Open Monday to Friday 7:30 a.m. to 5:30 p.m. Call (905) 923-9064.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Martin's Automotive Centre","telephone":"+1-905-923-9064","address":{"@type":"PostalAddress","streetAddress":"541 Kenilworth Ave N","addressLocality":"Hamilton","addressRegion":"ON","postalCode":"L8H 4T8","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":43.256552,"longitude":-79.803443},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"17:30"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"487"}}
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Martin's Automotive Centre","telephone":"+1-905-923-9064","address":{"@type":"PostalAddress","streetAddress":"541 Kenilworth Ave N","addressLocality":"Hamilton","addressRegion":"ON","postalCode":"L8H 4T8","addressCountry":"CA"},"areaServed":{"@type":"City","name":"Hamilton, Ontario"},"geo":{"@type":"GeoCoordinates","latitude":43.256552,"longitude":-79.803443},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"17:30"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"487"}}
 </script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <style>
@@ -98,7 +98,7 @@ textarea{min-height:88px;resize:vertical}
 details{margin-bottom:12px;border-radius:22px;background:var(--s1);border:1px solid var(--line);box-shadow:0 18px 26px -14px #000d}
 summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";color:var(--or);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
-.doc{padding:0 22px 22px;color:#c3c8cf;font-size:15px}.doc h4{margin:16px 0 4px;color:var(--ink)}.doc ul{padding-left:20px}.doc li{margin:4px 0}
+.doc{padding:0 22px 22px;color:#c3c8cf;font-size:15px}.doc h4,.doc .dh{font-size:16px;margin:16px 0 4px;color:var(--ink)}.doc ul{padding-left:20px}.doc li{margin:4px 0}
 #owner{display:none;margin-top:36px;padding:clamp(20px,3vw,34px)}
 #owner h3{font-size:24px;margin:20px 0 6px}
 .tpl{padding:14px 16px;border-radius:18px;background:#121417;border:1px solid var(--line);margin:8px 0;font-size:14.5px;color:#c3c8cf;white-space:pre-wrap}
@@ -178,7 +178,7 @@ input,select{min-height:48px}
   <a class="nl" href="#c1">Work</a><a class="nl" href="#c2">Guide</a><a class="nl" href="#c4">Hours</a><a class="nl" href="#c6">Request</a>
   <a class="call" href="tel:+19059239064">(905) 923-9064</a>
 </nav>
-<div class="notice" id="notice" role="status"><span class="pill" id="noticeText"></span></div>
+<div class="notice" id="notice" role="status" aria-live="polite"><span class="pill" id="noticeText"></span></div>
 
 <main id="story">
 <svg id="wires" aria-hidden="true"></svg>
@@ -281,7 +281,7 @@ input,select{min-height:48px}
       <select id="drv"><option>Yes, it drives normally</option><option>It drives, but not well</option><option>No, it can't be driven</option><option>Not sure</option></select>
       <label for="day">Preferred day</label>
       <select id="day"><option>As soon as possible</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>I'm flexible</option></select>
-      <div id="ferr" role="alert" style="color:#ff9a92;font-size:14px;min-height:20px;margin-top:10px"></div>
+      <div id="ferr" role="alert" aria-live="assertive" style="color:#ff9a92;font-size:14px;min-height:20px;margin-top:10px"></div>
       <div class="row"><button class="btn pri" type="submit">Build my message</button><a class="btn" href="tel:+19059239064">Call instead</a></div>
     </form>
     <div id="out"><pre id="msg"></pre><div class="row" style="margin-top:10px"><button class="btn" id="copy" type="button">Copy message</button><a class="btn" id="sms" href="#">Open in Messages</a></div></div>
@@ -310,21 +310,21 @@ input,select{min-height:48px}
 
     <details><summary>Website terms of use</summary><div class="doc">
       <p><i>Last updated: December 10, 2026</i></p>
-      <h4>1. About this site</h4><p>This site gives general information about Martin's Automotive Centre, 541 Kenilworth Ave N, Hamilton, Ontario L8H 4T8. By using it you agree to these terms.</p>
-      <h4>2. Information only</h4><p>Content, including the symptom guide, is general information and not a quote, diagnosis, offer or guarantee of service. Prices, services and hours can change. Call (905) 923-9064 to confirm.</p>
-      <h4>3. Reviews</h4><p>Review excerpts come from public Google reviews and are credited to the reviewer's displayed name. Ratings and counts change over time.</p>
-      <h4>4. Intellectual property</h4><p>The business name, text and design belong to their owners. Do not copy or reuse them without permission.</p>
-      <h4>5. Links</h4><p>Third-party links such as Google Maps are for convenience. We are not responsible for their content or privacy practices.</p>
-      <h4>6. Liability</h4><p>To the extent Ontario law allows, the site is provided "as is" and the business is not liable for losses from relying on it. Nothing limits your consumer-protection rights.</p>
-      <h4>7. Governing law</h4><p>These terms are governed by the laws of Ontario and the federal laws of Canada that apply there.</p>
+      <h3 class="dh">1. About this site</h3><p>This site gives general information about Martin's Automotive Centre, 541 Kenilworth Ave N, Hamilton, Ontario L8H 4T8. By using it you agree to these terms.</p>
+      <h3 class="dh">2. Information only</h3><p>Content, including the symptom guide, is general information and not a quote, diagnosis, offer or guarantee of service. Prices, services and hours can change. Call (905) 923-9064 to confirm.</p>
+      <h3 class="dh">3. Reviews</h3><p>Review excerpts come from public Google reviews and are credited to the reviewer's displayed name. Ratings and counts change over time.</p>
+      <h3 class="dh">4. Intellectual property</h3><p>The business name, text and design belong to their owners. Do not copy or reuse them without permission.</p>
+      <h3 class="dh">5. Links</h3><p>Third-party links such as Google Maps are for convenience. We are not responsible for their content or privacy practices.</p>
+      <h3 class="dh">6. Liability</h3><p>To the extent Ontario law allows, the site is provided "as is" and the business is not liable for losses from relying on it. Nothing limits your consumer-protection rights.</p>
+      <h3 class="dh">7. Governing law</h3><p>These terms are governed by the laws of Ontario and the federal laws of Canada that apply there.</p>
     </div></details>
 
     <details><summary>Privacy policy</summary><div class="doc">
       <p><i>Last updated: December 10, 2026</i></p>
-      <h4>What we collect</h4><p>This site does not collect, store or transmit personal information to us or anyone else. It has no accounts, analytics, advertising trackers or cookies. The repair request builder works in your browser only; a draft is kept in your browser's local storage on your device so you don't lose it, and nothing is sent until you copy the text or open it in your messaging app yourself.</p>
-      <h4>By phone or in person</h4><p>If you call or visit, the business may collect what it needs to service your vehicle (name, phone number, vehicle details), used only for that service and handled under Canada's PIPEDA.</p>
-      <h4>Third parties</h4><p>This page loads the three.js graphics library from the unpkg content network to draw the 3D tool parts; that request may expose your IP address to that network. It loads no fonts, analytics or trackers. Links to Google Maps leave this site and are covered by Google's privacy policy.</p>
-      <h4>Your rights</h4><p>You may ask what personal information the business holds about you and request corrections. Call (905) 923-9064. You may also contact the Office of the Privacy Commissioner of Canada.</p>
+      <h3 class="dh">What we collect</h3><p>This site does not collect, store or transmit personal information to us or anyone else. It has no accounts, analytics, advertising trackers or cookies. The repair request builder works in your browser only; a draft is kept in your browser's local storage on your device so you don't lose it, and nothing is sent until you copy the text or open it in your messaging app yourself.</p>
+      <h3 class="dh">By phone or in person</h3><p>If you call or visit, the business may collect what it needs to service your vehicle (name, phone number, vehicle details), used only for that service and handled under Canada's PIPEDA.</p>
+      <h3 class="dh">Third parties</h3><p>This page loads the three.js graphics library from the unpkg content network to draw the 3D tool parts; that request may expose your IP address to that network. It loads no fonts, analytics or trackers. Links to Google Maps leave this site and are covered by Google's privacy policy.</p>
+      <h3 class="dh">Your rights</h3><p>You may ask what personal information the business holds about you and request corrections. Call (905) 923-9064. You may also contact the Office of the Privacy Commissioner of Canada.</p>
     </div></details>
 
     <details><summary>Accessibility statement</summary><div class="doc">
