@@ -177,6 +177,9 @@ input,select{min-height:48px}
  h1{font-size:clamp(34px,9.6vw,44px)}
  h2{font-size:clamp(28px,8vw,36px)}
 }
+.safe{margin-top:12px;padding:14px 16px;border-radius:16px;background:#2a1a10;border:1px solid #e8601a88;color:#f2d9c8;font-size:15px;line-height:1.45}
+.safe b{color:#fff}.safe .btn{display:flex;width:max-content;margin-top:12px}
+.prevLbl{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -220,7 +223,7 @@ input,select{min-height:48px}
     <h2>Find the real problem <i>first.</i></h2>
     <p style="color:#c3c8cf;margin-bottom:14px">Before you spend on parts, you should know what is actually wrong. Customers say Martin shows them the fault and explains the fix.</p>
     <div class="list">
-      <div class="item"><b>Diagnostics</b><span>Warning lights, noises, cars that won't start.</span></div>
+      <div class="item"><b>Diagnostics</b><span>Check-engine and other warning lights, noises, cars that won't start.</span></div>
       <div class="item"><b>Engine and turbo repair</b><span>Trusted by customers with turbo and engine failures.</span></div>
       <div class="item"><b>Starting and electrical</b><span>Starter motors, solenoids and related faults.</span></div>
       <div class="item"><b>General repair</b><span>Everyday mechanical work for cars you rely on.</span></div>
@@ -296,12 +299,13 @@ input,select{min-height:48px}
       <label for="d">Anything else? When did it start?</label><textarea id="d"></textarea>
       <label for="drv">Is it safe to drive?</label>
       <select id="drv"><option>Yes, it drives normally</option><option>It drives, but not well</option><option>No, it can't be driven</option><option>Not sure</option></select>
+      <div id="safe" class="safe" role="status" aria-live="polite" hidden></div>
       <label for="day">Preferred day</label>
       <select id="day"><option>As soon as possible</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>I'm flexible</option></select>
       <div id="ferr" role="alert" aria-live="assertive" style="color:#ff9a92;font-size:14px;min-height:20px;margin-top:10px"></div>
       <div class="row"><button class="btn pri" type="submit">Build my message</button><a class="btn" href="tel:+19059239064">Call instead</a></div>
     </form>
-    <div id="out"><pre id="msg"></pre><div class="row" style="margin-top:10px"><button class="btn" id="copy" type="button">Copy message</button><a class="btn" id="sms" href="sms:+19059239064">Open in Messages</a></div></div>
+    <div id="out"><p class="prevLbl">Your message, updating as you type</p><pre id="msg"></pre><div class="row" style="margin-top:10px"><button class="btn" id="copy" type="button">Copy message</button><a class="btn" id="sms" href="sms:+19059239064">Open in Messages</a></div></div>
     <p class="note">What to have ready: your vehicle's year, make and model, when the problem started, any warning lights showing, and photos or video if the issue is visible or audible. Your draft is saved on this device only.</p>
   </div>
 </section>
@@ -354,10 +358,10 @@ input,select{min-height:48px}
       <p style="color:#c3c8cf">Saves time on the things you repeat every week. Nothing here is sent anywhere; copy the text and paste it into your phone's messages or Google Business Profile.</p>
 
       <h3>1. Closure or schedule notice</h3>
-      <p style="color:var(--mute);font-size:14px">Shows a banner at the top of this page. Preview it here; to publish it for customers, paste the line below into the <code>SHOP.notice</code> setting at the top of the page script (whoever maintains the site can do it in a minute).</p>
+      <p style="color:var(--mute);font-size:14px">Shows a banner at the top of this page. Preview it here; to publish it for customers, copy the snippet below. In <code>index.html</code>, find the line that starts with <code>notice:</code> inside <code>const SHOP</code> (near the top of the page script) and replace that whole line with the snippet. Whoever maintains the site can do it in a minute.</p>
       <label for="onMsg">Message</label><input id="onMsg" placeholder="e.g. Closed Dec 25 to Jan 1. Back Jan 2 at 7:30 a.m.">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="onFrom">Show from</label><input id="onFrom" type="date"></div><div><label for="onTo">Show until</label><input id="onTo" type="date"></div></div>
-      <div class="row"><button class="btn pri" id="onPrev" type="button">Preview banner</button><button class="btn" id="onClear" type="button">Clear preview</button><button class="btn" id="onCopy" type="button">Copy config line</button></div>
+      <div class="row"><button class="btn pri" id="onPrev" type="button">Preview banner</button><button class="btn" id="onClear" type="button">Clear preview</button><button class="btn" id="onCopy" type="button">Copy entire snippet</button></div>
       <div class="tpl" id="onCfg">notice: { text: "", from: "", to: "" }</div>
 
       <h3>2. Ready-to-send messages</h3>
@@ -370,6 +374,7 @@ input,select{min-height:48px}
       <h4 style="margin-top:14px">Visit confirmation</h4><div class="tpl" id="t1"></div><button class="btn" data-c="t1" type="button">Copy</button>
       <h4 style="margin-top:14px">Ready for pickup</h4><div class="tpl" id="t2"></div><button class="btn" data-c="t2" type="button">Copy</button>
       <h4 style="margin-top:14px">Ask for a Google review</h4><div class="tpl" id="t3"></div><button class="btn" data-c="t3" type="button">Copy</button>
+      <h4 style="margin-top:14px">Estimate ready, approval needed</h4><div class="tpl" id="t5"></div><button class="btn" data-c="t5" type="button">Copy</button>
       <h4 style="margin-top:14px">After-hours auto-reply</h4><div class="tpl" id="t4"></div><button class="btn" data-c="t4" type="button">Copy</button>
       <p class="note" style="margin-top:18px">Why the request builder helps you: every request arrives with the vehicle, symptoms, whether it can be driven, a phone number and a preferred day, in the same order every time.</p>
     </div>
@@ -426,19 +431,32 @@ const picked=new Set();
 const TIP0='<b>Tap a symptom.</b><p style="color:#c3c8cf;margin-top:6px">You\'ll see what to note down before you call, and your choices carry into the repair request below.</p>';
 function renderTip(){$('tip').innerHTML=picked.size?[...picked].map(k=>`<b>${SYM[k].n}: note this down</b><ul>${SYM[k].t.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):TIP0}
 function syncChips(){document.querySelectorAll('[data-s],[data-r]').forEach(b=>b.setAttribute('aria-pressed',picked.has(b.dataset.s||b.dataset.r)))}
-function toggle(k){picked.has(k)?picked.delete(k):picked.add(k);renderTip();syncChips();saveDraft()}
+function toggle(k){picked.has(k)?picked.delete(k):picked.add(k);renderTip();syncChips();saveDraft();if(window.renderMsg){renderMsg();renderSafe()}}
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.s)));
 Object.keys(SYM).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='pill chip';b.dataset.r=k;b.textContent=SYM[k].n;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>toggle(k));$('reqChips').appendChild(b)});
 const fields=['n','ph','v','d','drv','day'];
 function saveDraft(){const o={s:[...picked]};fields.forEach(f=>o[f]=$(f).value);store.set('mac_draft',JSON.stringify(o))}
 (function(){renderTip();const r=store.get('mac_draft');if(!r)return;try{const o=JSON.parse(r);fields.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});(o.s||[]).forEach(k=>SYM[k]&&picked.add(k));renderTip();syncChips()}catch{}})();
 fields.forEach(f=>$(f).addEventListener('input',saveDraft));
-$('f').addEventListener('submit',e=>{e.preventDefault();const g=i=>$(i).value.trim();
+const g=i=>$(i).value.trim();
+function buildMsg(){const sy=[...picked].map(k=>SYM[k].n).join(', ')||'(not specified)';
+ return `Hi Martin, this is ${g('n')||'(name)'}${g('ph')?' ('+g('ph')+')':''}.\nVehicle: ${g('v')||'(not given)'}\nWhat I'm noticing: ${sy}\nDetails: ${g('d')||'(none)'}\nSafe to drive: ${$('drv').value}\nPreferred day: ${$('day').value}\nI can send a photo or video of the problem if that helps.\nCan you let me know when I can bring it in?`}
+let outShown=false;
+function renderMsg(){const started=g('n')||g('ph')||g('v')||g('d')||picked.size;if(!started&&!outShown)return;
+ const m=buildMsg();$('msg').textContent=m;$('sms').href='sms:'+SHOP.phone+'?&body='+encodeURIComponent(m);
+ if(!outShown){outShown=true;$('out').style.display='block';layout()}}
+/* calm safety heads-up when the car may be unsafe to drive */
+function renderSafe(){const el=$('safe'),noDrive=$('drv').value.startsWith('No'),risky=picked.has('brake')||picked.has('heat');
+ if(!noDrive&&!risky){el.hidden=true;el.innerHTML='';layout();return}
+ el.innerHTML=`<b>${noDrive?'Please don\u2019t drive it in.':'If it feels unsafe, stop driving.'}</b> ${risky?'Weak or sinking brakes, overheating, smoke or a flashing warning light are reasons to pull over somewhere safe. ':''}Call and we\u2019ll work out the next step with you.<a class="btn pri" href="tel:${SHOP.phone}">Call ${SHOP.phoneText}</a>`;
+ el.hidden=false;layout()}
+fields.forEach(f=>$(f).addEventListener('input',()=>{renderMsg();renderSafe()}));
+$('drv').addEventListener('change',()=>{renderMsg();renderSafe()});$('day').addEventListener('change',renderMsg);
+addEventListener('load',()=>{renderMsg();renderSafe()}); /* a saved draft shows its preview and any safety note on return */
+$('f').addEventListener('submit',e=>{e.preventDefault();
  if(!g('n')||!g('ph')){$('ferr').textContent='Please add your name and phone number so Martin can reply.';(g('n')?$('ph'):$('n')).focus();return}
- $('ferr').textContent='';
- const sy=[...picked].map(k=>SYM[k].n).join(', ')||'(not specified)';
- const m=`Hi Martin, this is ${g('n')||'(name)'}${g('ph')?' ('+g('ph')+')':''}.\nVehicle: ${g('v')||'(not given)'}\nWhat I'm noticing: ${sy}\nDetails: ${g('d')||'(none)'}\nSafe to drive: ${$('drv').value}\nPreferred day: ${$('day').value}\nCan you let me know when I can bring it in?`;
- $('msg').textContent=m;$('out').style.display='block';setTimeout(()=>$('out').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),60);$('sms').href='sms:'+SHOP.phone+'?&body='+encodeURIComponent(m);layout()});
+ $('ferr').textContent='';outShown=false;renderMsg();
+ setTimeout(()=>$('out').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),60)});
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('msg').textContent);e.target.textContent='Copied ✓'}catch{e.target.textContent='Select the text and copy it'}});
 
 /* ---------- owner toolkit (opened with #owner) ---------- */
@@ -450,6 +468,7 @@ function tpl(){const n=$('tN').value.trim()||'[name]',v=$('tV').value.trim()||'[
  $('t1').textContent=`Hi ${n}, this confirms your visit for your ${v} on ${dd} at ${SHOP.name}, ${SHOP.address}. Call ${SHOP.phoneText} if anything changes.`;
  $('t2').textContent=`Hi ${n}, your ${v} is ready for pickup at ${SHOP.name}. We're open Mon–Fri 7:30 a.m. to 5:30 p.m. Call ${SHOP.phoneText} with any questions.`;
  $('t3').textContent=`Hi ${n}, thanks for trusting ${SHOP.name} with your ${v}. If you were happy with the service, a quick Google review helps a lot: ${SHOP.reviewUrl}`;
+ $('t5').textContent=`Hi ${n}, the estimate for your ${v} is ready: [amount] for [work]. Please reply YES to approve it, or call ${SHOP.phoneText} with any questions. We won't start the work until you approve.`;
  $('t4').textContent=`Thanks for contacting ${SHOP.name}. We're open Mon–Fri 7:30 a.m. to 5:30 p.m. and will reply the next business day. For anything urgent, call ${SHOP.phoneText}.`}
 ['tN','tV','tD'].forEach(i=>$(i).addEventListener('input',tpl));tpl();
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Copied ✓'}catch{b.textContent='Select the text and copy it'}}));
