@@ -156,6 +156,10 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 @keyframes bootOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#boot svg{animation:none}}
 @media(max-width:820px){.mbar .btn{white-space:nowrap;padding:12px 10px;font-size:15px;min-height:48px}}
+/* merged from landing pass: 44px touch targets, hero trust strip */
+.chip,.call,nav a.nl,.btn{min-height:44px}.chip{display:inline-flex;align-items:center}.call{display:inline-flex;align-items:center}
+input,select{min-height:48px}
+.heroTrust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.heroTrust li{padding:7px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-size:13px;color:var(--silver)}
 </style>
 </head>
 <body>
@@ -186,6 +190,7 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
     <h1 style="margin-top:18px">A car is a promise <i>to get you home.</i></h1>
     <p class="lead">Martin's Automotive Centre keeps that promise on Kenilworth Ave N in Hamilton, with straight answers and quotes you can count on.</p>
     <div class="row"><a class="btn pri" href="tel:+19059239064">Call (905) 923-9064</a><a class="btn" href="#c6">Build a repair request →</a></div>
+    <ul class="heroTrust" aria-label="Quick facts"><li>Mon to Fri, 7:30 to 5:30</li><li>541 Kenilworth Ave N</li><li>Wheelchair accessible</li></ul>
     <div class="proof"><div class="stars" aria-hidden="true">★★★★★</div><div><b>5.0 on Google</b><span>487 reviews from Hamilton drivers</span></div></div>
     <blockquote class="heroq">“He calmly explains and actually shows what the issue is and how he will fix it.”<cite>Tanisha Bryan, Google review</cite></blockquote>
   </div>
@@ -276,6 +281,7 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
       <select id="drv"><option>Yes, it drives normally</option><option>It drives, but not well</option><option>No, it can't be driven</option><option>Not sure</option></select>
       <label for="day">Preferred day</label>
       <select id="day"><option>As soon as possible</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>I'm flexible</option></select>
+      <div id="ferr" role="alert" style="color:#ff9a92;font-size:14px;min-height:20px;margin-top:10px"></div>
       <div class="row"><button class="btn pri" type="submit">Build my message</button><a class="btn" href="tel:+19059239064">Call instead</a></div>
     </form>
     <div id="out"><pre id="msg"></pre><div class="row" style="margin-top:10px"><button class="btn" id="copy" type="button">Copy message</button><a class="btn" id="sms" href="#">Open in Messages</a></div></div>
@@ -411,6 +417,8 @@ function saveDraft(){const o={s:[...picked]};fields.forEach(f=>o[f]=$(f).value);
 (function(){renderTip();const r=store.get('mac_draft');if(!r)return;try{const o=JSON.parse(r);fields.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});(o.s||[]).forEach(k=>SYM[k]&&picked.add(k));renderTip();syncChips()}catch{}})();
 fields.forEach(f=>$(f).addEventListener('input',saveDraft));
 $('f').addEventListener('submit',e=>{e.preventDefault();const g=i=>$(i).value.trim();
+ if(!g('n')||!g('ph')){$('ferr').textContent='Please add your name and phone number so Martin can reply.';(g('n')?$('ph'):$('n')).focus();return}
+ $('ferr').textContent='';
  const sy=[...picked].map(k=>SYM[k].n).join(', ')||'(not specified)';
  const m=`Hi Martin, this is ${g('n')||'(name)'}${g('ph')?' ('+g('ph')+')':''}.\nVehicle: ${g('v')||'(not given)'}\nWhat I'm noticing: ${sy}\nDetails: ${g('d')||'(none)'}\nSafe to drive: ${$('drv').value}\nPreferred day: ${$('day').value}\nCan you let me know when I can bring it in?`;
  $('msg').textContent=m;$('out').style.display='block';setTimeout(()=>$('out').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),60);$('sms').href='sms:'+SHOP.phone+'?&body='+encodeURIComponent(m);layout()});
