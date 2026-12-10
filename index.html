@@ -160,6 +160,13 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .chip,.call,nav a.nl,.btn{min-height:44px}.chip{display:inline-flex;align-items:center}.call{display:inline-flex;align-items:center}
 input,select{min-height:48px}
 .heroTrust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.heroTrust li{padding:7px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-size:13px;color:var(--silver)}
+/* motion-design pass: UI feedback 120-240ms, ease-out curves, hover only where hover exists, reduced motion respected */
+:root{--dur-1:120ms;--dur-2:180ms;--dur-3:240ms;--ease-out-quad:cubic-bezier(.25,.46,.45,.94);--ease-out-quart:cubic-bezier(.165,.84,.44,1)}
+.btn,.call,.chip{transition:transform var(--dur-2) var(--ease-out-quart),translate var(--dur-3) var(--ease-out-quart),background-color 150ms ease,box-shadow var(--dur-2) var(--ease-out-quart)}
+.btn:active,.call:active,.chip:active{transform:scale(.97);transition-duration:var(--dur-1);transition-timing-function:var(--ease-out-quad)}
+.item{transition:transform var(--dur-3) var(--ease-out-quart),border-color 150ms ease,background-color 150ms ease}
+@media(hover:none){.btn:hover,.chip:hover,.item:hover{transform:none}.btn:not(.pri):hover,.chip[aria-pressed=false]:hover{background:var(--s2)}.item:hover{background:var(--s2);border-color:var(--line)}.btn.pri:hover{background:var(--or)}}
+@media(prefers-reduced-motion:reduce){.btn,.call,.chip,.item{transition:none}.btn:hover,.chip:hover,.item:hover{transform:none}}
 </style>
 </head>
 <body>
