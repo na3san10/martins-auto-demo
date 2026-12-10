@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-<meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z' fill='%23e8601a'/%3E%3Cpath d='M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z' fill='%2315171a'/%3E%3C/svg%3E">
+<meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z' fill='%23dc2626'/%3E%3Cpath d='M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z' fill='%2315171a'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17191c"><meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Martin's Auto">
@@ -15,10 +15,10 @@
 </script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <style>
-:root{--bg:#17191c;--s1:#1f2226;--s2:#272b30;--s3:#2f343a;--line:#343940;--ink:#eceef0;--mute:#aab1b9;--or:#e8601a;--silver:#c4c9d0}
+:root{--bg:#17191c;--s1:#1f2226;--s2:#272b30;--s3:#2f343a;--line:#343940;--ink:#eceef0;--mute:#aab1b9;--or:#dc2626;--silver:#c4c9d0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background-attachment:fixed;background:radial-gradient(1100px 760px at var(--ax,80%) var(--ay,4%),rgba(64,150,190,.22),transparent 62%),radial-gradient(1000px 760px at var(--bx,4%) 96%,rgba(232,96,26,.20),transparent 62%),radial-gradient(1500px 1000px at 50% 48%,#232830 0,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body{background-attachment:fixed;background:radial-gradient(1100px 760px at var(--ax,80%) var(--ay,4%),rgba(64,150,190,.22),transparent 62%),radial-gradient(1000px 760px at var(--bx,4%) 96%,rgba(220,38,38,.20),transparent 62%),radial-gradient(1500px 1000px at 50% 48%,#232830 0,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--silver);outline-offset:3px;border-radius:10px}
@@ -35,14 +35,14 @@ main{position:relative;z-index:2}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:var(--s2);border:1px solid var(--line);box-shadow:0 10px 18px -8px #000c;font-size:14px;color:var(--ink)}
 .chip{cursor:pointer;font:inherit;font-size:14px;transition:background .2s,transform .2s}
 .chip:hover{background:var(--s3);transform:translateY(-2px)}
-.chip[aria-pressed=true]{background:var(--or);color:#160a03;border-color:var(--or)}
+.chip[aria-pressed=true]{background:var(--or);color:#ffffff;border-color:var(--or)}
 
 nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;max-width:calc(100% - 24px);width:max-content}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;padding-right:10px}
 .logo{width:36px;height:36px;flex:none;filter:drop-shadow(0 6px 8px #000a)}
 .wm{display:flex;flex-direction:column;line-height:1.05}.wm b{font-size:15px;letter-spacing:.2em;font-weight:800}.wm small{font-size:8.5px;letter-spacing:.32em;color:var(--mute);margin-top:3px}
 nav a.nl{text-decoration:none;color:var(--mute);padding:8px 12px;border-radius:999px;font-size:14px}nav a.nl:hover{color:var(--ink);background:var(--s3)}
-.call{background:var(--or);color:#160a03!important;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px}
+.call{background:var(--or);color:#ffffff!important;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px}
 
 .notice{margin:84px auto 0;width:max-content;max-width:calc(100% - 28px);display:none}
 .notice .pill{background:var(--silver);color:#15171a;font-weight:600;white-space:normal;border-color:#fff3}
@@ -62,7 +62,7 @@ h1 i,h2 i{font-style:normal;color:var(--or)}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--s2);box-shadow:0 12px 20px -10px #000d;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-3px);background:var(--s3)}
-.btn.pri{background:var(--or);color:#160a03;border-color:var(--or)}.btn.pri:hover{background:#f06a22}
+.btn.pri{background:var(--or);color:#ffffff;border-color:var(--or)}.btn.pri:hover{background:#ea3b3b}
 .dot{width:10px;height:10px;border-radius:50%;background:#888}.dot.on{background:#46c57a;box-shadow:0 0 0 4px #46c57a33}.dot.off{background:#e0645b}
 .heroLogo{width:78px;height:78px;margin-bottom:20px;filter:drop-shadow(0 14px 14px #000b)}
 .list{display:grid;gap:10px;margin-top:6px}
@@ -73,7 +73,7 @@ h1 i,h2 i{font-style:normal;color:var(--or)}
 .q blockquote{font-size:17px;line-height:1.45}.q cite{display:block;margin-top:8px;color:var(--silver);font-style:normal;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
 .hours{display:grid;gap:8px}
 .hr{display:flex;justify-content:space-between;padding:11px 18px;border-radius:999px;background:var(--s2);border:1px solid var(--line);box-shadow:0 10px 16px -10px #000d}
-.hr span:last-child{color:var(--mute)}.hr.today{background:var(--or);color:#160a03;font-weight:700;border-color:var(--or)}.hr.today span:last-child{color:#3a1a05}
+.hr span:last-child{color:var(--mute)}.hr.today{background:var(--or);color:#ffffff;font-weight:700;border-color:var(--or)}.hr.today span:last-child{color:#ffe1e1}
 .big{display:block;text-decoration:none;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;padding:16px 20px;border-radius:20px;background:var(--s2);border:1px solid var(--line);box-shadow:0 12px 20px -10px #000d;margin-bottom:12px;line-height:1.2}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .tip{padding:16px 18px;border-radius:20px;background:#121417;border:1px solid var(--line);min-height:130px}
@@ -120,7 +120,7 @@ html{scroll-padding-top:90px}
 #out{animation:tipIn .6s cubic-bezier(.2,.8,.2,1) both}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px;counter-reset:s}
 .step{counter-increment:s;padding:12px 14px;border-radius:18px;background:var(--s2);border:1px solid var(--line);font-size:13.5px;line-height:1.35;color:#c3c8cf}
-.step::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;margin-bottom:8px;border-radius:50%;background:var(--or);color:#160a03;font-weight:800;font-size:13px}
+.step::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;margin-bottom:8px;border-radius:50%;background:var(--or);color:#ffffff;font-weight:800;font-size:13px}
 .step b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
 input:focus,select:focus,textarea:focus{border-color:var(--silver);outline:none;box-shadow:0 0 0 3px #c4c9d033}
@@ -130,12 +130,12 @@ nav a.nl{transition:color .25s,background .25s}nav a.nl.act{color:var(--ink);bac
 .t{background-image:radial-gradient(440px circle at var(--mx,50%) var(--my,-60%),rgba(255,255,255,.06),transparent 60%);will-change:translate,rotate}
 .btn,.call,.chip{transition:transform .4s cubic-bezier(.2,.8,.2,1),translate .4s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
 .btn:active,.call:active,.chip:active{transform:scale(.96)}
-.btn.pri{box-shadow:0 14px 28px -10px #e8601a66,0 12px 20px -10px #000d}
+.btn.pri{box-shadow:0 14px 28px -10px #dc262666,0 12px 20px -10px #000d}
 .proof{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}.proof b{display:block;font-size:17px}.proof span{color:var(--mute);font-size:14px}.stars{font-size:22px;letter-spacing:3px;color:#ffb547;text-shadow:0 0 18px #ffb54755}
 .heroq{margin-top:16px;padding:14px 18px;border-left:3px solid var(--or);background:#121417;border-radius:0 16px 16px 0;font-size:16px;line-height:1.45;color:#d6dae0}.heroq cite{display:block;margin-top:6px;font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-h1{background:linear-gradient(180deg,#ffffff 30%,#aab0b8);-webkit-background-clip:text;background-clip:text;color:transparent}h1 i{-webkit-text-fill-color:var(--or);text-shadow:0 0 42px #e8601a55}
-.btn.pri{padding:15px 28px;font-size:17px}.btn.pri:hover{box-shadow:0 18px 36px -8px #e8601a99,0 12px 20px -10px #000d}
-.item{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}.item:hover{transform:translateY(-3px);border-color:#e8601a77;background:var(--s3)}
+h1{background:linear-gradient(180deg,#ffffff 30%,#aab0b8);-webkit-background-clip:text;background-clip:text;color:transparent}h1 i{-webkit-text-fill-color:var(--or);text-shadow:0 0 42px #dc262655}
+.btn.pri{padding:15px 28px;font-size:17px}.btn.pri:hover{box-shadow:0 18px 36px -8px #dc262699,0 12px 20px -10px #000d}
+.item{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}.item:hover{transform:translateY(-3px);border-color:#dc262677;background:var(--s3)}
 .q{border-left:3px solid var(--or)}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.trust .pill{padding:7px 14px;font-size:13px;color:var(--silver)}
 .mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:10px;transform:translateY(150%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}.mbar.show{transform:none}.mbar .btn{flex:1;justify-content:center;box-shadow:0 18px 30px -8px #000}
@@ -178,7 +178,7 @@ input,select{min-height:48px}
  h1{font-size:clamp(34px,9.6vw,44px)}
  h2{font-size:clamp(28px,8vw,36px)}
 }
-.safe{margin-top:12px;padding:14px 16px;border-radius:16px;background:#2a1a10;border:1px solid #e8601a88;color:#f2d9c8;font-size:15px;line-height:1.45}
+.safe{margin-top:12px;padding:14px 16px;border-radius:16px;background:#2a1214;border:1px solid #dc262688;color:#f6d5d5;font-size:15px;line-height:1.45}
 .safe b{color:#fff}.safe .btn{display:flex;width:max-content;margin-top:12px}
 .prevLbl{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:4px 0 8px}
 html{overflow-anchor:none} /* the chip-tap handler keeps content steady itself; the browser's own anchoring would double-correct */
@@ -189,7 +189,7 @@ html{overflow-anchor:none} /* the chip-tap handler keeps content steady itself; 
 </head>
 <body>
 <a class="skip" href="#story">Skip to content</a>
-<div id="boot" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="#e8601a"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/></svg></div>
+<div id="boot" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="#dc2626"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/></svg></div>
 <div id="prog" aria-hidden="true"></div>
 <canvas id="back" aria-hidden="true"></canvas>
 <canvas id="ink" aria-hidden="true"></canvas>
@@ -197,7 +197,7 @@ html{overflow-anchor:none} /* the chip-tap handler keeps content steady itself; 
 
 <nav class="box" aria-label="Primary">
   <a class="mark" href="#c0" aria-label="Martin's Automotive Centre, home">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0762f"/><stop offset="1" stop-color="#d9520f"/></linearGradient></defs><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="url(#lg)"/><path d="M24 6.5l15 8.7v17.6l-15 8.7-15-8.7V15.2z" fill="none" stroke="#15171a" stroke-width="1.6" opacity=".5"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/><circle cx="24" cy="11" r="1.7" fill="#15171a"/></svg>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient></defs><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="url(#lg)"/><path d="M24 6.5l15 8.7v17.6l-15 8.7-15-8.7V15.2z" fill="none" stroke="#15171a" stroke-width="1.6" opacity=".5"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/><circle cx="24" cy="11" r="1.7" fill="#15171a"/></svg>
     <span class="wm"><b>MARTIN'S</b><small>AUTOMOTIVE CENTRE</small></span>
   </a>
   <a class="nl" href="#c1">Work</a><a class="nl" href="#c2">Guide</a><a class="nl" href="#c4">Hours</a><a class="nl" href="#c6">Request</a>
@@ -210,7 +210,7 @@ html{overflow-anchor:none} /* the chip-tap handler keeps content steady itself; 
 
 <section class="ch" id="c0">
   <div class="t box rise">
-    <svg class="heroLogo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0762f"/><stop offset="1" stop-color="#d9520f"/></linearGradient></defs><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="url(#lg3)"/><path d="M24 6.5l15 8.7v17.6l-15 8.7-15-8.7V15.2z" fill="none" stroke="#15171a" stroke-width="1.6" opacity=".5"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/><circle cx="24" cy="11" r="1.7" fill="#15171a"/></svg>
+    <svg class="heroLogo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient></defs><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="url(#lg3)"/><path d="M24 6.5l15 8.7v17.6l-15 8.7-15-8.7V15.2z" fill="none" stroke="#15171a" stroke-width="1.6" opacity=".5"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/><circle cx="24" cy="11" r="1.7" fill="#15171a"/></svg>
     <div><span class="pill"><span class="dot" id="dot"></span><span id="st">Checking hours…</span></span></div>
     <h1 style="margin-top:18px">A car is a promise <i>to get you home.</i></h1>
     <p class="lead">Martin's Automotive Centre keeps that promise on Kenilworth Ave N in Hamilton, with straight answers and quotes you can count on.</p>
@@ -390,7 +390,7 @@ html{overflow-anchor:none} /* the chip-tap handler keeps content steady itself; 
 <footer>
   <div class="in">
     <div class="box">
-      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" style="margin-bottom:10px"><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="#e8601a"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/></svg><br>
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" style="margin-bottom:10px"><path d="M24 2.5l18.5 10.7v21.6L24 45.5 5.5 34.8V13.2z" fill="#dc2626"/><path d="M13.5 32V16h4.2L24 25l6.3-9h4.2v16h-3.9V22.5L24 31.5h-.1l-6.6-9V32z" fill="#15171a"/></svg><br>
       <b style="color:var(--ink)">Martin's Automotive Centre</b><br>541 Kenilworth Ave N, Hamilton, ON L8H 4T8<br><a href="tel:+19059239064">(905) 923-9064</a></div>
     <div class="box">Mon–Fri 7:30 a.m. – 5:30 p.m.<br>Closed Saturday and Sunday<br><a href="#legal">Terms · Privacy · Accessibility</a><br><a href="#owner" id="ownerLink">Owner toolkit</a></div>
     <div class="box" style="font-size:12px">Concept website prepared for the business owner's review. Details come from the public Google Maps listing as of December 10, 2026. Not yet approved or published by the business.</div>
@@ -593,7 +593,7 @@ function cable(T,k,u,ns,mainTop,spd,dt){
  T.g.style.opacity=(1-out).toFixed(3);
  if(!reduce&&out>0&&out<1&&hi-lo>.02&&Math.abs(spd)>20){const n=Math.min(6,1+Math.floor(Math.abs(spd)/350));
   for(let q=0;q<n&&SP.length<360;q++){const tt=lo+Math.random()*(hi-lo),first=tt<.5,pt=(first?T.cb1:T.cb2).getPointAtLength(clamp(first?tt/.5:(tt-.5)/.5,0,1)*(first?T.len1:T.len2));
-   SP.push({x:pt.x,y:pt.y+mainTop-ns,vx:(Math.random()-.5)*5,vy:(Math.random()-.8)*4-1,l:1,r:.9+Math.random()*1.8,c:Math.random()<.35?'#e8601a':(Math.random()<.5?'#b8bcc2':'#6f757d')})}}
+   SP.push({x:pt.x,y:pt.y+mainTop-ns,vx:(Math.random()-.5)*5,vy:(Math.random()-.8)*4-1,l:1,r:.9+Math.random()*1.8,c:Math.random()<.35?'#dc2626':(Math.random()<.5?'#b8bcc2':'#6f757d')})}}
 }
 let sS=scrollY,vel=0,tm=0,lastT=0,fc=0,mot=0,uP=0,stillT=0,XP=0,xpRise=true;
 /* auto quality: if frames run slow while someone is using the page, lower pixel density, then drop particle shadows */
@@ -618,7 +618,7 @@ function frame(){
  const e=sm(clamp((f-.1)/.88,0,1)),swirl=Math.max(Math.sin(e*Math.PI),mot*.85);
  const XP0=XP;XP=(!wide&&!window.logo3d)?1:(reduce?(uP>.012?1:0):clamp(XP+(uP>.012?dt/1.3:-dt/.7),0,1)); /* phones wait for the 3D logo; desktop unchanged */if(XP!==XP0)xpRise=XP>XP0;
  const pa=clamp(XP*6,0,1),bu=(i===0)?Math.sin(Math.min(1,XP*2)*Math.PI)*(1-XP*.6)*2.6:0,hx=wide?W*SIDE[0]:W*.5,hy=wide?H*.5:H*.235-ns,lr=wide?Math.min(W,H)*.32:Math.min(W*.3,H*.15);window.heroLogo={lp:XP,x:hx,y:hy,r:lr};
- if(!reduce&&XP>XP0&&XP<.4)for(let q=0;q<28&&SP.length<520;q++){const a=Math.random()*6.283,v=4+Math.random()*10,rr=Math.min(W,H)*.1;SP.push({x:hx+Math.cos(a)*rr,y:hy+Math.sin(a)*rr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,r:1+Math.random()*2.2,c:Math.random()<.4?'#e8601a':(Math.random()<.5?'#c3c7cd':'#868c94')})}
+ if(!reduce&&XP>XP0&&XP<.4)for(let q=0;q<28&&SP.length<520;q++){const a=Math.random()*6.283,v=4+Math.random()*10,rr=Math.min(W,H)*.1;SP.push({x:hx+Math.cos(a)*rr,y:hy+Math.sin(a)*rr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,r:1+Math.random()*2.2,c:Math.random()<.4?'#dc2626':(Math.random()<.5?'#c3c7cd':'#868c94')})}
  {const pr=clamp(ns/MAXS,0,1);if(Math.abs(pr-(window._pr===undefined?-1:window._pr))>.003){window._pr=pr;const bs=document.body.style;bs.setProperty('--ax',(82-pr*60).toFixed(1)+'%');bs.setProperty('--bx',(6+pr*70).toFixed(1)+'%');bs.setProperty('--ay',(4+pr*34).toFixed(1)+'%')}}
  prog.style.transform=`scaleX(${clamp(ns/MAXS,0,1).toFixed(4)})`;
  const act=secs[f>.5?i2:i].id;if(act!==curSec){curSec=act;navLinks.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+act));bar.classList.toggle('show',act!=='c0'&&act!=='c6')}
@@ -653,7 +653,7 @@ function frame(){
   p.vx*=DM;p.vy*=DM;p.x+=p.vx*k60;p.y+=p.vy*k60}
  ctx.globalAlpha=pa;if(QL<2){ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();for(let j=0;j<N;j++){const p=P[j],z=p.r*2.2;ctx.rect(p.x+12-z/2,p.y+18-z/2,z,z)}ctx.fill()}
  for(let c=0;c<3;c++){ctx.fillStyle=COL[c];ctx.globalAlpha=.96*pa;ctx.beginPath();for(let j=0;j<N;j++){const p=P[j];if(p.c!==c)continue;const r=p.r*(1+sv*.35);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,6.283)}ctx.fill()}
- if(xpRise&&XP>0&&XP<1){const t=XP,rad=lr*(.7+Math.pow(t,.5)*3.2);ctx.save();ctx.globalAlpha=Math.max(0,.55*(1-t)*(1-t));ctx.strokeStyle='#e8601a';ctx.lineWidth=2+6*(1-t);ctx.beginPath();ctx.arc(hx,hy,rad,0,6.283);ctx.stroke();ctx.restore()}
+ if(xpRise&&XP>0&&XP<1){const t=XP,rad=lr*(.7+Math.pow(t,.5)*3.2);ctx.save();ctx.globalAlpha=Math.max(0,.55*(1-t)*(1-t));ctx.strokeStyle='#dc2626';ctx.lineWidth=2+6*(1-t);ctx.beginPath();ctx.arc(hx,hy,rad,0,6.283);ctx.stroke();ctx.restore()}
  for(let s=SP.length-1;s>=0;s--){const a=SP[s];a.x+=a.vx*k60;a.y+=a.vy*k60;a.vy+=.12*k60;a.vx*=Math.pow(.98,k60);a.l-=.022*k60;if(a.l<=0){SP.splice(s,1);continue}ctx.globalAlpha=a.l;ctx.fillStyle=a.c;ctx.beginPath();ctx.arc(a.x,a.y,a.r*a.l+.4,0,6.283);ctx.fill()}
  ctx.globalAlpha=1;
  requestAnimationFrame(frame)}
@@ -667,6 +667,8 @@ frame();
 /* ---------- real 3D tool parts (three.js): wrench, nut, spark plug, gear, battery, key ---------- */
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+/* brand red: models were built with orange accents, so shift any orange material to the same red at load */
+const _hsl={};function redden(root){root.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{['color','emissive'].forEach(k=>{const c=m&&m[k];if(!c)return;c.getHSL(_hsl);if(_hsl.s>.4&&_hsl.h>.02&&_hsl.h<.13&&_hsl.l>.08)c.setHSL(0,Math.min(1,_hsl.s*1.05),_hsl.l*.92)})})})}
 const cvs=document.getElementById('tools');
 function onR(f){let w=window.innerWidth;addEventListener('resize',()=>{if(window.innerWidth!==w||!matchMedia('(pointer: coarse)').matches){w=window.innerWidth;f()}})}
 let R=null;try{R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true})}catch(e){R=null}
@@ -678,7 +680,7 @@ if(R){
  const keyL=new THREE.DirectionalLight(0xffffff,1.5);keyL.position.set(-300,500,700);scene.add(keyL);
  scene.add(new THREE.AmbientLight(0xffffff,.35));
  const M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
- const steel=M(0x9aa0a8,.7,.58),dark=M(0x2a2d32,.55,.7),black=M(0x0e0f11,.4,.8),orange=M(0xe8601a,.15,.8),ceramic=M(0xc9ccd0,.05,.85);
+ const steel=M(0x9aa0a8,.7,.58),dark=M(0x2a2d32,.55,.7),black=M(0x0e0f11,.4,.8),orange=M(0xdc2626,.15,.8),ceramic=M(0xc9ccd0,.05,.85);
  const ext=(shape,depth,bev=.05)=>new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:24});
  const hexPath=(cx,cy,r)=>{const p=new THREE.Path();for(let i=0;i<6;i++){const a=i*Math.PI/3,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?p.lineTo(x,y):p.moveTo(x,y)}p.closePath();return p};
  const mesh=(g,m)=>{const o=new THREE.Mesh(g,m);return o};
@@ -731,7 +733,7 @@ const PI=Math.PI,PM=o=>new THREE.MeshPhysicalMaterial(Object.assign({envMapInten
 const btc=document.createElement('canvas');btc.width=btc.height=256;
 {const x=btc.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,256,256);x.globalAlpha=.35;for(let i=0;i<1400;i++){const g=90+Math.random()*80|0,y=Math.random()*256,s0=Math.random()*256;x.strokeStyle=`rgb(${g},${g},${g})`;x.beginPath();x.moveTo(s0,y);x.lineTo(s0+40+Math.random()*180,y);x.stroke()}}
 const brush=new THREE.CanvasTexture(btc);brush.wrapS=brush.wrapT=THREE.RepeatWrapping;
-const mChrome=PM({color:0xdfe3e8,metalness:1,roughness:.14}),mSteel=PM({color:0xb4bac2,metalness:1,roughness:.34,bumpMap:brush,bumpScale:.6}),mDark=PM({color:0x40444a,metalness:1,roughness:.42,bumpMap:brush,bumpScale:.5}),mZinc=PM({color:0xc9ced4,metalness:1,roughness:.26}),mRubber=PM({color:0x16171a,metalness:0,roughness:.82}),mGrey=PM({color:0x3a3d43,metalness:0,roughness:.6}),mCeramic=PM({color:0xf4f2ec,metalness:0,roughness:.22,clearcoat:.7,clearcoatRoughness:.2}),mGloss=PM({color:0x1b1c20,metalness:.2,roughness:.28,clearcoat:1,clearcoatRoughness:.12}),mPlastic=PM({color:0x2b2e33,metalness:0,roughness:.55,clearcoat:.2}),mCap=PM({color:0x4a4e55,metalness:0,roughness:.5}),mLead=PM({color:0x9aa0a8,metalness:1,roughness:.5}),mRed=PM({color:0xc4271d,metalness:0,roughness:.5}),mOr=PM({color:0xe8601a,metalness:.1,roughness:.38,clearcoat:1,clearcoatRoughness:.15});
+const mChrome=PM({color:0xdfe3e8,metalness:1,roughness:.14}),mSteel=PM({color:0xb4bac2,metalness:1,roughness:.34,bumpMap:brush,bumpScale:.6}),mDark=PM({color:0x40444a,metalness:1,roughness:.42,bumpMap:brush,bumpScale:.5}),mZinc=PM({color:0xc9ced4,metalness:1,roughness:.26}),mRubber=PM({color:0x16171a,metalness:0,roughness:.82}),mGrey=PM({color:0x3a3d43,metalness:0,roughness:.6}),mCeramic=PM({color:0xf4f2ec,metalness:0,roughness:.22,clearcoat:.7,clearcoatRoughness:.2}),mGloss=PM({color:0x1b1c20,metalness:.2,roughness:.28,clearcoat:1,clearcoatRoughness:.12}),mPlastic=PM({color:0x2b2e33,metalness:0,roughness:.55,clearcoat:.2}),mCap=PM({color:0x4a4e55,metalness:0,roughness:.5}),mLead=PM({color:0x9aa0a8,metalness:1,roughness:.5}),mRed=PM({color:0xc4271d,metalness:0,roughness:.5}),mOr=PM({color:0xdc2626,metalness:.1,roughness:.38,clearcoat:1,clearcoatRoughness:.15});
 const ex=(s,d,b=.04,seg=3)=>new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:seg,curveSegments:40});
 const rr=(s,x,y,w,h,r)=>{s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-PI/2,0,false);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,PI/2,false);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,PI/2,PI,false);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,PI,PI*1.5,false);return s};
 const lathe=(pts,seg,mat)=>{const m2=mat.clone();m2.side=THREE.DoubleSide;return new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),m2)};
@@ -788,7 +790,7 @@ function tGear(){
 function tBattery(){
  const g=new THREE.Group(),body=new THREE.Mesh(ex(rr(new THREE.Shape(),-1.2,-.75,2.4,1.5,.12),1.1,.04,3),mPlastic);body.position.z=-.55;g.add(body);
  g.add(at(new THREE.Mesh(ex(rr(new THREE.Shape(),-1.23,.58,2.46,.22,.05),1.16,.03,2),mGloss),0,0,-.58));
- const lc=document.createElement('canvas');lc.width=512;lc.height=220;{const x=lc.getContext('2d');x.fillStyle='#1a1c20';x.fillRect(0,0,512,220);x.fillStyle='#e8601a';x.fillRect(0,0,512,46);x.fillStyle='#ffffff';x.textAlign='center';x.font='800 150px "Segoe UI",Arial,sans-serif';x.fillText('12V',256,172);x.fillStyle='#1a1c20';x.font='700 26px "Segoe UI",Arial,sans-serif';x.fillText('HEAVY DUTY BATTERY',256,34)}
+ const lc=document.createElement('canvas');lc.width=512;lc.height=220;{const x=lc.getContext('2d');x.fillStyle='#1a1c20';x.fillRect(0,0,512,220);x.fillStyle='#dc2626';x.fillRect(0,0,512,46);x.fillStyle='#ffffff';x.textAlign='center';x.font='800 150px "Segoe UI",Arial,sans-serif';x.fillText('12V',256,172);x.fillStyle='#1a1c20';x.font='700 26px "Segoe UI",Arial,sans-serif';x.fillText('HEAVY DUTY BATTERY',256,34)}
  const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=4;
  g.add(at(new THREE.Mesh(new THREE.PlaneGeometry(1.7,.73),new THREE.MeshStandardMaterial({map:lt,roughness:.5,metalness:0})),0,-.08,.605));
  [[-.8,1],[.8,0]].forEach(([x,pos])=>{g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,.32,40),mLead),x,.96,0));g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.09,40),pos?mRed:mRubber),x,.85,0))});
@@ -830,7 +832,7 @@ const builders=[safe(tWrench,wrench),safe(tBolt,nut),safe(tPlug,plug),safe(tGear
  });
  /* ===== hero logo: big matte 3D hexagon mark that bursts apart into the particle field ===== */
 const logo=new THREE.Group();logo.visible=false;scene.add(logo);
-const mHexL=PM({color:0xe8601a,metalness:.05,roughness:.7,envMapIntensity:.55,transparent:true}),mInkL=PM({color:0x16181b,metalness:.1,roughness:.62,envMapIntensity:.4,transparent:true});
+const mHexL=PM({color:0xdc2626,metalness:.05,roughness:.7,envMapIntensity:.55,transparent:true}),mInkL=PM({color:0x16181b,metalness:.1,roughness:.62,envMapIntensity:.4,transparent:true});
 const hexPts=r=>{const a=[];for(let i=0;i<6;i++){const t=PI/2+i*PI/3;a.push(new THREE.Vector2(Math.cos(t)*r,Math.sin(t)*r))}return a};
 const lBody=new THREE.Mesh(ex(new THREE.Shape(hexPts(.92)),.3,.08,8),mHexL);lBody.position.z=-.15;
 const rs=new THREE.Shape(hexPts(.86));rs.holes.push(new THREE.Path(hexPts(.8)));
@@ -861,7 +863,7 @@ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const lSun=new THREE.DirectionalLight(0xffffff,2.4);lSun.castShadow=true;lSun.shadow.mapSize.set(...(matchMedia('(pointer: coarse)').matches?[1024,1024]:[2048,2048]));lSun.shadow.radius=8;lSun.shadow.bias=-.0005;
 lScene.add(lSun,lSun.target,new THREE.AmbientLight(0xffffff,.5));
 const lRoot=new THREE.Group();lScene.add(lRoot);
-const mHex2=PM({color:0xe8601a,metalness:.05,roughness:.72,envMapIntensity:.5,transparent:true}),mInk2=PM({color:0x16181b,metalness:.1,roughness:.64,envMapIntensity:.4,transparent:true});
+const mHex2=PM({color:0xdc2626,metalness:.05,roughness:.72,envMapIntensity:.5,transparent:true}),mInk2=PM({color:0x16181b,metalness:.1,roughness:.64,envMapIntensity:.4,transparent:true});
 const hp2=r=>{const a=[];for(let i=0;i<6;i++){const t=PI/2+i*PI/3;a.push(new THREE.Vector2(Math.cos(t)*r,Math.sin(t)*r))}return a};
 const cs=m=>{m.castShadow=true;m.receiveShadow=true;return m};
 const lB2=cs(new THREE.Mesh(ex(new THREE.Shape(hp2(.92)),.3,.08,8),mHex2));lB2.position.z=-.15;
@@ -924,7 +926,7 @@ function renderLogo(reduce){
  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),ld=new GLTFLoader(),names=['wrench','bolt','plug','gear','battery','key'],rad=[1.95,1.5,1.5,1.5,1.5,1.5],tilt=[[0,0,.62],[0,0,.5],[0,0,.5],[.25,0,0],[.25,0,0],[0,0,-.35]];
  await Promise.all(names.map(async(n,k)=>{try{
   const t=await (await fetch('models/'+n+'.txt')).text(),bin=atob(t.trim()),u=new Uint8Array(bin.length);for(let q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);
-  const gl=await new Promise((ok,no)=>ld.parse(u.buffer,'',ok,no)),g=new THREE.Group();g.add(gl.scene);
+  const gl=await new Promise((ok,no)=>ld.parse(u.buffer,'',ok,no)),g=new THREE.Group();g.add(gl.scene);redden(gl.scene);
   gl.scene.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=1.15;o.castShadow=true;o.receiveShadow=true}});g.rotation.set(tilt[k][0],tilt[k][1],tilt[k][2]);
   const w=fit(g,rad[k]);w.scale.setScalar(S);w.position.z=20;const it=items[k];it.holder.remove(it.tool);it.holder.add(w);it.tool=w;
  }catch(e){console.error('model',n,e)}}))
@@ -933,7 +935,7 @@ function renderLogo(reduce){
 let LM=null;
 (async()=>{try{
  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),t=await (await fetch('models/logo.txt')).text(),bin=atob(t.trim()),u=new Uint8Array(bin.length);for(let q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);
- const gl=await new Promise((ok,no)=>new GLTFLoader().parse(u.buffer,'',ok,no)),root=gl.scene,mats=new Set(),P={shards:[]};
+ const gl=await new Promise((ok,no)=>new GLTFLoader().parse(u.buffer,'',ok,no)),root=gl.scene,mats=new Set(),P={shards:[]};redden(root);
  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.transparent=true;o.material.envMapIntensity=.55;mats.add(o.material)}});
  root.children.forEach(c=>{if(c.name==='body')P.body=c;else if(c.name==='ring')P.ring=c;else if(c.name==='M')P.M=c;else if(c.name==='dot')P.dot=c;else if(c.name.indexOf('shard')===0)P.shards.push(c)});
  [P.ring,P.M,P.dot,...P.shards].forEach(o=>{o.userData.rp=o.position.clone()});P.shards.forEach(o=>{o.visible=false});
@@ -963,7 +965,7 @@ function renderLogo4(reduce){
 }
 /* ===== v5: far-set logo with scatter explosion, back-layer scene of Blender parts, real shadows on the tools ===== */
 lScene.fog.near=2600;lScene.fog.far=6500;
-{const wl=new THREE.DirectionalLight(0xff8a3c,.7);wl.position.set(-1000,-400,900);const cl=new THREE.DirectionalLight(0x4ab4d8,1.1);cl.position.set(1200,700,-300);lScene.add(wl,cl)}
+{const wl=new THREE.DirectionalLight(0xff4d4d,.7);wl.position.set(-1000,-400,900);const cl=new THREE.DirectionalLight(0x4ab4d8,1.1);cl.position.set(1200,700,-300);lScene.add(wl,cl)}
 keyL.castShadow=true;keyL.shadow.mapSize.set(1024,1024);keyL.shadow.radius=6;keyL.shadow.bias=-.0006;
 {const c=keyL.shadow.camera;c.left=c.bottom=-190;c.right=c.top=190;c.near=1;c.far=3000;c.updateProjectionMatrix()}scene.add(keyL.target);
 items.forEach(it=>{it.hub.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=true}});it.tool.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}})});
@@ -997,11 +999,11 @@ function bSize(){if(!RB)return;const Hh=VH(),dd=1600;RB.setSize(innerWidth,Hh,fa
 if(RB){
  RB.setPixelRatio(Math.min(devicePixelRatio||1,matchMedia('(pointer: coarse)').matches?1.25:1.5));RB.outputColorSpace=THREE.SRGBColorSpace;RB.toneMapping=THREE.ACESFilmicToneMapping;RB.toneMappingExposure=1.05;
  bScene=new THREE.Scene();bScene.environment=new THREE.PMREMGenerator(RB).fromScene(new RoomEnvironment(),.04).texture;bScene.fog=new THREE.Fog(0x16181b,2400,6200);
- const bw=new THREE.DirectionalLight(0xff8a3c,1.4),bc=new THREE.DirectionalLight(0x4ab4d8,1.6),bk=new THREE.DirectionalLight(0xffffff,.8);bw.position.set(-1000,-300,900);bc.position.set(1200,600,300);bk.position.set(-300,800,1200);bScene.add(new THREE.AmbientLight(0xffffff,.25),bw,bc,bk);
+ const bw=new THREE.DirectionalLight(0xff4d4d,1.4),bc=new THREE.DirectionalLight(0x4ab4d8,1.6),bk=new THREE.DirectionalLight(0xffffff,.8);bw.position.set(-1000,-300,900);bc.position.set(1200,600,300);bk.position.set(-300,800,1200);bScene.add(new THREE.AmbientLight(0xffffff,.25),bw,bc,bk);
  bSize();onR(bSize);
  (async()=>{try{
   const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),ld=new GLTFLoader(),cache={};
-  await Promise.all([...new Set(BSPEC.map(s=>s[0]))].map(async n=>{const t=await (await fetch('models/'+n+'.txt')).text(),bin=atob(t.trim()),u=new Uint8Array(bin.length);for(let q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);cache[n]=(await new Promise((ok,no)=>ld.parse(u.buffer,'',ok,no))).scene}));
+  await Promise.all([...new Set(BSPEC.map(s=>s[0]))].map(async n=>{const t=await (await fetch('models/'+n+'.txt')).text(),bin=atob(t.trim()),u=new Uint8Array(bin.length);for(let q=0;q<bin.length;q++)u[q]=bin.charCodeAt(q);cache[n]=(await new Promise((ok,no)=>ld.parse(u.buffer,'',ok,no))).scene;redden(cache[n])}));
   const seen=new Set();
   BSPEC.forEach(s=>{const o=cache[s[0]].clone(true),g=new THREE.Group();g.add(o);o.traverse(m=>{if(m.isMesh&&!seen.has(m.material)){seen.add(m.material);m.material.color.multiplyScalar(.7);m.material.envMapIntensity=.9}});
    const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3());o.position.sub(c);g.userData={s,rad:bb.getBoundingSphere(new THREE.Sphere()).radius};g.visible=false;bScene.add(g);bItems.push(g)})
